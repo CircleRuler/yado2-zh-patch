@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 依赖（按需 pip install）
+pylibs/
+
+# 构建中间产物
+build/
+backup/
+tmp/
+dump/
+shots/
+translation/
+
+# 压缩包的临时解压目录
+release/_stage/
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
