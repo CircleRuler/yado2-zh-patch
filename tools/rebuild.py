@@ -15,6 +15,7 @@ sys.path.insert(0, r"F:\WorkSpace\Yado2\tools")
 from structmask import restore_struct
 from postfix import apply_all
 from kana_fix import fix_kana, has_kana
+from guo_fix import fix_guo
 
 JA = r"F:\WorkSpace\Yado2\work\ja"
 TOKEN = re.compile('\u27e6\\s*(\\d+)\\s*\u27e7')
@@ -61,6 +62,8 @@ def main():
         stats[st] += 1
         final = restore(rid, text)
         final, _ = apply_all(final)
+        # repair 果->结 damage left by the old TRAD/SIMP mapping (see guo_fix.py)
+        final, _ = fix_guo(final)
         if has_kana(final):
             final = fix_kana(final)
             kana_fixed += 1
